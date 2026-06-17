@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyajeet Zende — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #111118; --card: #16161f; --border: #2a2a3a;
+    --accent: #7c6dfa; --accent2: #fa6d8a; --accent3: #6dfacc;
+    --text: #e8e8f0; --muted: #888899;
+    --font-head: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 48px; background: rgba(10,10,15,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb1 { width: 500px; height: 500px; background: rgba(124,109,250,0.12); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(250,109,138,0.08); bottom: 100px; left: -100px; }
+
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; position: relative; max-width: 100%; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .hero-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent3); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-name { font-family: var(--font-head); font-size: clamp(56px, 9vw, 110px); font-weight: 800; line-height: 0.95; letter-spacing: -3px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-name .line2 { display: block; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200%; animation: shimmer 4s linear infinite, fadeUp 0.8s 0.4s forwards; }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .hero-desc { max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all 0.2s; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; scroll-margin-top: 90px; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .section-title { font-family: var(--font-head); font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -2px; line-height: 1; margin-bottom: 64px; color: var(--text); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 14px; line-height: 1.9; }
+  .about-info { display: flex; flex-direction: column; gap: 16px; }
+  .info-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; transition: border-color 0.2s; }
+  .info-item:hover { border-color: var(--accent); }
+  .info-icon { font-size: 20px; flex-shrink: 0; }
+  .info-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-val { font-size: 13px; color: var(--text); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 28px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.25s; }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent3); margin-bottom: 12px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 11px; padding: 4px 10px; border-radius: 3px; letter-spacing: 0.5px; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .proj-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,109,250,0.05), transparent); opacity: 0; transition: opacity 0.3s; }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+  .proj-card:hover::after { opacity: 1; }
+  .proj-num { font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 16px; }
+  .proj-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .proj-tech { font-size: 11px; color: var(--accent3); margin-bottom: 16px; letter-spacing: 0.5px; }
+  .proj-desc { color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
+  .proj-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; }
+  .proj-no-link { font-size: 11px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+
+  .exp-timeline { position: relative; padding-left: 32px; }
+  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .exp-item { position: relative; margin-bottom: 48px; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; transition: border-color 0.2s; }
+  .exp-item:hover { border-color: var(--accent); }
+  .exp-item::before { content: ''; position: absolute; left: -40px; top: 32px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .exp-company { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .exp-role { font-size: 12px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .exp-period { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { color: var(--muted); font-size: 13px; line-height: 1.8; padding-left: 16px; position: relative; margin-bottom: 6px; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; }
+
+  #contact { text-align: center; }
+  .contact-card { max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 56px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+  .contact-link { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-decoration: none; font-size: 12px; letter-spacing: 0.5px; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; } .nav-links { gap: 16px; }
+    section { padding: 80px 20px; } .hero-inner { padding: 0 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-name { letter-spacing: -2px; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+  <div class="nav-logo">SZ.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Backend Developer · Kolhapur, India</div>
+    <h1 class="hero-name">Satyajeet<br><span class="line2">Zende.</span></h1>
+    <p class="hero-desc">Performance-driven Backend Developer specializing in Java, Kotlin, and Spring Boot. I architect scalable e-commerce and HR management systems with a focus on high-concurrency API design and data security — built on clean architecture and DTO patterns that keep technical debt low.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">01 / About</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm a performance-driven Backend Developer with hands-on expertise in Java, Kotlin, and Spring Boot, focused on architecting scalable systems with high-concurrency API design and a strong emphasis on data security.</p>
+      <p>I specialize in e-commerce platforms and HR management systems — building RESTful APIs, JWT authentication, and microservices across MongoDB, MySQL, and PostgreSQL.</p>
+      <p>I'm committed to clean architecture and DTO patterns, using them to reduce technical debt and keep systems maintainable as they scale.</p>
+    </div>
+    <div class="about-info">
+      <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Location</div><div class="info-val">Kolhapur, Maharashtra 416114</div></div></div>
+      <div class="info-item"><div class="info-icon">🎓</div><div><div class="info-label">Education</div><div class="info-val">B.Tech, Computer Science & Engineering — Dr. D.Y. Patil Agricultural & Technical University (Expected 2026)</div></div></div>
+      <div class="info-item"><div class="info-icon">📧</div><div><div class="info-label">Email</div><div class="info-val">satyajeetzende6408@gmail.com</div></div></div>
+      <div class="info-item"><div class="info-icon">📱</div><div><div class="info-label">Phone</div><div class="info-val">+91 7249110212</div></div></div>
+    </div>
+  </div>
+  <div style="margin-top: 80px;">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title" style="margin-bottom:40px;">Tech Stack</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-card"><div class="skill-cat">Languages</div><div class="skill-tags"><span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">JavaScript</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Frameworks & APIs</div><div class="skill-tags"><span class="tag">Spring Boot</span><span class="tag">RESTful APIs</span><span class="tag">JWT Auth</span><span class="tag">Microservices</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Databases</div><div class="skill-tags"><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">DB Administration</span></div></div>
+      <div class="skill-card"><div class="skill-cat">DevOps & Tools</div><div class="skill-tags"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Clean Architecture</span><span class="tag">DTO Pattern</span><span class="tag">OOP Principles</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Certifications</div><div class="skill-tags"><span class="tag">Full Stack Dev — SmartBridge</span><span class="tag">Java Programming</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">02 / Experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <div class="exp-timeline fade-in">
+
+    <div class="exp-item">
+      <div class="exp-company">Ascensify Technologies</div>
+      <div class="exp-role">Backend Developer</div>
+      <div class="exp-period">Kolhapur · Aug 2025 – Present</div>
+      <ul class="exp-bullets">
+        <li>Developed and tested REST APIs using Spring Boot for backend services</li>
+        <li>Integrated MySQL/MongoDB databases for efficient data handling</li>
+        <li>Improved API performance and reduced response time through optimized queries</li>
+        <li>Used Git for version control and collaborated in an Agile development environment</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">03 / Projects</div>
+  <h2 class="section-title">What I've Built</h2>
+  <div class="projects-grid fade-in">
+
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <div class="proj-title">Samadhan Industries</div>
+      <div class="proj-tech">Java 17 · Spring Boot · MongoDB · JWT</div>
+      <div class="proj-desc">Secure, scalable industrial e-commerce backend with JWT authentication, RBAC, and BCrypt password encryption. RESTful APIs for user management, OTP verification, and password reset, with Swagger-documented endpoints and MongoDB aggregation pipelines built on a CQRS-inspired architecture.</div>
+      <div class="proj-footer"><span class="proj-no-link">Professional Project</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Leave Management System</div>
+      <div class="proj-tech">Java · Spring Boot · MongoDB · JWT</div>
+      <div class="proj-desc">Secure RESTful APIs automating HR leave workflows, cutting manual processing time by 40%. JWT-secured auth layer and flexible MongoDB models handle overlapping dates and carry-forward balances.</div>
+      <div class="proj-footer"><span class="proj-no-link">Professional Project</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-title">Saloni Art-World</div>
+      <div class="proj-tech">Spring Boot · REST API · Catalog Management</div>
+      <div class="proj-desc">Backend for a digital art marketplace, enabling artist storefronts and secure catalog management — integrated with the frontend team for a seamless art-discovery experience.</div>
+      <div class="proj-footer"><span class="proj-no-link">Project Collaboration</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">04</div>
+      <div class="proj-title">Kalapi Store</div>
+      <div class="proj-tech">Kotlin · Spring Boot 3 · Java 21 · MongoDB · AWS S3</div>
+      <div class="proj-desc">Scalable e-commerce backend supporting full store operations — user management, product catalog, inventory tracking, order processing, and promotions. JWT auth with RBAC, OTP via Email/Twilio SMS, AWS S3 image storage with CDN delivery, and Shiprocket-powered shipment automation with auto stock deduction/restoration. APIs documented with Swagger/OpenAPI on a modular, service-oriented architecture.</div>
+      <div class="proj-footer"><span class="proj-no-link">Professional Project</span></div>
+    </div>
+    
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">04 / Contact</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="contact-card fade-in">
+    <p style="color:var(--muted); font-size:14px; line-height:1.8; margin-bottom:8px;">I'm open to new opportunities, collaborations, and interesting projects.<br>Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:satyajeetzende6408@gmail.com" class="contact-link"><span>✉</span> satyajeetzende6408@gmail.com</a>
+      <a href="https://www.linkedin.com/in/satyajeet-zende-b2649027b" target="_blank" class="contact-link"><span>in</span> LinkedIn</a>
+      <a href="https://github.com/satya6408" target="_blank" class="contact-link"><span>⌥</span> GitHub</a>
+      <a href="tel:+917249110212" class="contact-link"><span>☎</span> +91 7249110212</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Satyajeet Zende &nbsp;·&nbsp; Built with passion</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
